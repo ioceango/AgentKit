@@ -19,9 +19,10 @@
 | 5 | `.agents/architecture.md` | 系统架构与模块职责（改哪里） |
 | 6 | `.agents/verification.md` | 验证命令、顺序与完成定义（何时算做完） |
 | 7 | `.agents/design.md` | 视觉设计（非安全红线） |
+| 8 | `.agents/collaboration.md` | 多模型协作：角色分工、最小上下文、交接协议（多 agent 场景必读） |
 
-七份读完才允许动手。视觉实现以 `design.md` 为准。
-与业务无关的工业化细则在 `docs/rules/00`–`10`（代码、日志、工程原则、分层与模式、迭代、测试、数据库、Git、部署、上下文/tokens）。**按需打开，禁止整组贴进指针。** 产品与技术栈只写 overlay：`constraints.md` / `architecture.md` / `design.md`。
+八份按角色加载：单模型小改动可只读 1–7；多个模型 / 多个 agent 实例协作时**必须**各读 `collaboration.md` 并按其 §2 声明角色。
+与业务无关的工业化细则在 `docs/rules/00`–`11`（代码、日志、工程原则、分层与模式、迭代、测试、数据库、Git、部署、上下文/tokens、多模型协作）。**按需打开，禁止整组贴进指针。** 产品与技术栈只写 overlay：`constraints.md` / `architecture.md` / `design.md`。
 
 ## 2. 单一事实源声明
 
@@ -40,6 +41,7 @@
 | Claude Code | `CLAUDE.md` | 指针 → `.agents/` |
 | DeepSeek harness (dsh) | 无已核实的专有仓库指令格式 | 根 `AGENTS.md` → `.agents/`。不臆造 `.dsh/` |
 | Cursor / Jules / Copilot 等 | 通用 `AGENTS.md` | 指针 → `.agents/` |
+| Antigravity | 通用 `AGENTS.md`；平台 Artifacts / knowledge 需按 `.agents/collaboration.md` §5 落地到编号目录 | 指针 → `.agents/` |
 | Trae | `AGENTS.md` 与 `.trae/rules/` | 两处指针 → `.agents/` |
 
 新增工具：查官方入口文件名 → 加一份最短指针 → 列入 `scripts/verify-agent.sh` 的指针检查。

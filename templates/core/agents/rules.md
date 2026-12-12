@@ -2,7 +2,7 @@
 # .agents/rules.md — 工程规范硬约束（执行口）
 
 > 产品边界在 `constraints.md`，模块落点在 `architecture.md`。
-> **细则全文**在 `docs/rules/01`–`10`（与业务无关）。冲突时改细则、不改本文件的阈值与指向。
+> **细则全文**在 `docs/rules/01`–`11`（与业务无关）。冲突时改细则、不改本文件的阈值与指向。
 
 ## 0. 细则索引（按需打开，不要整组贴进指针）
 
@@ -19,6 +19,7 @@
 | 08 | `docs/rules/08-git.md` | Git |
 | 09 | `docs/rules/09-deployment.md` | 部署 |
 | 10 | `docs/rules/10-context-and-tokens.md` | 上下文与 tokens |
+| 11 | `docs/rules/11-multi-model-collaboration.md` | 多模型协作 |
 
 ## 1. 量化阈值（超出必须拆分或书面豁免）
 

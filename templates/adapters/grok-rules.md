@@ -17,6 +17,7 @@
 5. `.agents/architecture.md`
 6. `.agents/verification.md`
 7. `.agents/design.md`
+8. `.agents/collaboration.md`（多 agent 场景必读）
 
 细则展开见 `docs/rules/`。技能包权威目录：`.agents/skills/`（由 `.grok/config.toml` 的 `[skills].paths` 扫描）。MCP：通用清单 `.mcp.json`，Grok 专有超时/环境变量写在 `.grok/config.toml`。
 

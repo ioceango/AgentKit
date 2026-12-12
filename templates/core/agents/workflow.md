@@ -26,6 +26,8 @@
 ⑮ 编号分支 `--no-ff` 合入 `develop`，并提醒用户本人从 `develop` 向 `main` 提 PR（agent 永不改 `main`）
 ```
 
+**多模型协作**：多个模型实例在同一仓库工作时，上述各环节按角色拆分（Planner→①–⑧，Implementer→⑨，Verifier→⑩–⑫，Reviewer 交叉审查），每个角色只加载自己的必读最小集，交接走 handoff 文档，一个编号一个持有者。执行口径见 `.agents/collaboration.md`。
+
 **必须（always）**
 - 在 ⑤、⑦ 与 ⑭ 三处停下来等用户确认，不得自行推进。
 - 编号目录必须在写任何业务代码之前建立。

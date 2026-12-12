@@ -4,7 +4,7 @@
 
 ---
 
-你正在为目标仓库搭 **与业务无关的 vibe coding 骨架**（确认门、编号迭代、多工具纯路标、工业化细则 01–10）。不要把来源产品的业务代码、密钥或技术栈红线拷过去。
+你正在为目标仓库搭 **与业务无关的 vibe coding 骨架**（确认门、编号迭代、多工具纯路标、工业化细则 01–11）。不要把来源产品的业务代码、密钥或技术栈红线拷过去。
 
 套件路径：`KIT` = `<path-to>/show/agent-kit`
 目标根：`ROOT` = `<target-project-root>`
@@ -29,7 +29,7 @@ bash "$KIT/install-agent-kit.sh" --root "$ROOT" --name "$NAME" --slug "$SLUG" \
 
 3. 看安装器打印的 `mode=`：
    - `empty`：新骨架。接着填写 overlay：`.agents/constraints.md`、`architecture.md`、`design.md`，以及 `.agents/verification.md` §1.1 的本栈命令。
-   - `existing`：已有 vibe 骨架。overlay **不得覆盖**；只补缺的 core / `docs/rules/01–10`。若指针含 `## 关键红线摘要`，安装器会失败，你要报告而不是强行改指针条款。
+   - `existing`：已有 vibe 骨架。overlay **不得覆盖**；只补缺的 core / `docs/rules/01–11`。若指针含 `## 关键红线摘要`，安装器会失败，你要报告而不是强行改指针条款。
 4. 运行并汇报退出码：
 
 ```bash
@@ -38,4 +38,4 @@ bash "$ROOT/scripts/verify-agent.sh"
 
 5. 禁止：把密钥写进 overlay；把 `docs/rules` 全文复制进 `AGENTS.md`；为套件在目标仓建 FEAT 目录（除非用户要改目标仓业务）。
 
-通用细则（换项目仍遵守）：代码、日志、软件工程原则、分层与模式、迭代、测试、数据库、Git、部署、上下文/tokens。唯一要按项目改的是业务红线与技术栈落点（overlay）。
+通用细则（换项目仍遵守）：代码、日志、软件工程原则、分层与模式、迭代、测试、数据库、Git、部署、上下文/tokens、多模型协作。唯一要按项目改的是业务红线与技术栈落点（overlay）。

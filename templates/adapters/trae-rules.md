@@ -16,6 +16,7 @@
 5. `.agents/architecture.md`
 6. `.agents/verification.md`
 7. `.agents/design.md`
+8. `.agents/collaboration.md`（多 agent 场景必读）
 
 ## 验证入口
 

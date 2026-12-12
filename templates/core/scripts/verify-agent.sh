@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # agent-kit-core: {{KIT_VERSION}}
-# Stack-agnostic docs gate: .agents seven files, pointer purity, FEAT/BUG four-docs.
+# Stack-agnostic docs gate: .agents core files, pointer purity, FEAT/BUG four-docs.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 AGENT_DIR="$ROOT_DIR/.agents"
 FEATURES_DIR="$ROOT_DIR/docs/features"
 BUGFIX_DIR="$ROOT_DIR/docs/bug-fix"
-REQUIRED_AGENT=(README.md architecture.md rules.md constraints.md workflow.md verification.md design.md)
+REQUIRED_AGENT=(README.md architecture.md rules.md constraints.md workflow.md verification.md design.md collaboration.md)
 REQUIRED_RULES=(
   00-how-to-read.md
   01-code-standards.md
@@ -20,6 +20,7 @@ REQUIRED_RULES=(
   08-git.md
   09-deployment.md
   10-context-and-tokens.md
+  11-multi-model-collaboration.md
 )
 REQUIRED_DOCS=(spec.md plan.md checklist.md test-report.md)
 PLACEHOLDER_PATTERNS='TODO|待填写|待补充|FIXME|<占位|XXX-占位'
@@ -103,11 +104,11 @@ check_tool_pointers() {
       continue
     fi
     if ! grep -q '\.agents/' "$pointer_path"; then
-      add_issue "工具入口指针未指向 .agents/：$pointer（须包含 .agents/ 必读清单）"
+      add_issue "工具入口指针未指向 .agents/：${pointer}（须包含 .agents/ 必读清单）"
       continue
     fi
     if grep -q '^## 关键红线摘要' "$pointer_path"; then
-      add_issue "工具入口指针含红线条款拷贝：$pointer（须为纯路标，条款只写在 .agents/）"
+      add_issue "工具入口指针含红线条款拷贝：${pointer}（须为纯路标，条款只写在 .agents/）"
       continue
     fi
     ok=$((ok + 1))
@@ -126,7 +127,7 @@ check_iteration_dir() {
   local base doc doc_path
   base="$(basename "$dir")"
   if ! [[ "$base" =~ $pattern ]]; then
-    add_issue "目录命名不合规：$base（应匹配 ${pattern}）"
+    add_issue "目录命名不合规：${base}（应匹配 ${pattern}）"
     return
   fi
   for doc in "${REQUIRED_DOCS[@]}"; do
@@ -144,8 +145,17 @@ check_iteration_dir() {
     fi
   done
   if [ -f "$index_file" ] && ! grep -q "$base" "$index_file"; then
-    add_issue "未登记到索引 $index_rel：$base"
+    add_issue "未登记到索引 ${index_rel}：$base"
   fi
+  # 多模型协作（.agents/collaboration.md §7）：handoff/review 文档一经创建即纳入占位标记检查
+  shopt -s nullglob
+  for extra in "$dir"/handoff-*.md "$dir"/review*.md; do
+    [ -f "$extra" ] || continue
+    if grep -Eq "$PLACEHOLDER_PATTERNS" "$extra"; then
+      add_issue "交接/审查文档仍含未完成占位标记：$base/$(basename "$extra")"
+    fi
+  done
+  shopt -u nullglob
 }
 
 scan_category() {

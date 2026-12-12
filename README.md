@@ -13,13 +13,13 @@
 
 | 层 | 换项目还成立 | 内容 |
 |----|----------------|------|
-| core | 是 | `.agents` 执行口、确认门、十条细则、门禁、提示词 |
+| core | 是 | `.agents` 执行口、确认门、十条细则、多模型协作规约、门禁、提示词 |
 | overlay | 否 | `constraints` / `architecture` / `design` |
 | adapters | 只因工具入口 | `AGENTS.md`、`CLAUDE.md`、`.grok/rules`、`.trae/rules`（纯路标） |
 
-## 通用细则（01–10）
+## 通用细则（01–11）
 
-装进目标仓 `docs/rules/`：代码规范、日志、软件工程原则、分层与设计模式、需求与 Bug 迭代、自动化测试、数据库、Git、部署、上下文与 tokens。指针里只留清单，不抄细则正文。
+装进目标仓 `docs/rules/`：代码规范、日志、软件工程原则、分层与设计模式、需求与 Bug 迭代、自动化测试、数据库、Git、部署、上下文与 tokens、多模型协作。指针里只留清单，不抄细则正文。
 
 ## 最小安装
 
@@ -35,7 +35,7 @@ bash /path/to/app/scripts/verify-agent.sh
 | `--root` | 目标根目录，默认 `.` |
 | `--name` | 产品显示名 |
 | `--slug` | 小写短横线，指针文件 `00-<slug>-rules.md` |
-| `--force-core` | 覆盖 core（含 `docs/rules/00–10`）与仍为路标的 adapters |
+| `--force-core` | 覆盖 core（含 `docs/rules/00–11`）与仍为路标的 adapters |
 | `--with-mcp` | 写 `.mcp.json`；**必须**同时给 `--mcp-cli` |
 | `--mcp-cli` | Playwright MCP cli 相对目标根的路径 |
 | `--with-ci` | 写 `.github/workflows/agent-docs.yml` |

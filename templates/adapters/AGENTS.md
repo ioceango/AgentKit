@@ -1,6 +1,6 @@
 # AGENTS.md — 入口指针（规约正文不在本文件）
 
-> 本文件是 **Grok build / Grok CLI、Codex、DeepSeek harness (dsh)、Cursor、Trae、Jules、Copilot** 等
+> 本文件是 **Grok build / Grok CLI、Codex、DeepSeek harness (dsh)、Cursor、Trae、Jules、Copilot、Antigravity** 等
 > 遵循通用 `AGENTS.md` 约定的 AI 编码工具在本仓库的入口。
 >
 > **规约正文全部位于 `.agents/`，本文件只指路、不抄写条款。**
@@ -19,6 +19,7 @@
 | 5 | `.agents/architecture.md` | 系统架构与模块职责（改哪里） |
 | 6 | `.agents/verification.md` | 验证命令、顺序与完成定义（何时算做完） |
 | 7 | `.agents/design.md` | 视觉设计 |
+| 8 | `.agents/collaboration.md` | 多模型协作（多 agent 场景必读） |
 
 细则展开见 `docs/rules/`（索引 `docs/README.md`）。执行以 `.agents/` 为准；细则与 `.agents/` 冲突时改细则。
 

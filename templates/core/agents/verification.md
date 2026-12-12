@@ -28,7 +28,7 @@ bash scripts/verify-agent.sh
 
 | 判定项 | 不合规表现 |
 |--------|-----------|
-| `.agents/` 规约齐全 | 必需文件（README / architecture / rules / constraints / workflow / verification / design）缺失或为空 |
+| `.agents/` 规约齐全 | 必需文件（README / architecture / rules / constraints / workflow / verification / design / collaboration）缺失或为空 |
 | 工具指针有效 | `AGENTS.md`、`CLAUDE.md`、`.grok/rules/00-<slug>-rules.md`、`.trae/rules/00-<slug>-rules.md` 缺失、为空、未指向 `.agents/`、或含红线条款拷贝 |
 | 编号目录命名 | 不匹配 `FEAT-<3位>-<小写slug>` / `BUG-<3位>-<小写slug>` |
 | 四文档齐全 | 缺少 spec / plan / checklist / test-report 任一份 |

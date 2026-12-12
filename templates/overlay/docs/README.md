@@ -6,7 +6,7 @@
 |------|------|
 | [features/](features/README.md) | 需求迭代（FEAT-NNN） |
 | [bug-fix/](bug-fix/README.md) | 缺陷迭代（BUG-NNN） |
-| [templates/](templates/) | spec / plan / checklist / test-report 模板 |
-| [rules/](rules/00-how-to-read.md) | 通用工业化细则 00–10（与业务无关，属 core） |
+| [templates/](templates/) | spec / plan / checklist / test-report / handoff 模板 |
+| [rules/](rules/00-how-to-read.md) | 通用工业化细则 00–11（与业务无关，属 core） |
 
 产品名：**{{PROJECT_NAME}}**。

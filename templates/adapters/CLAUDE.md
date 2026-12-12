@@ -16,6 +16,7 @@
 5. `.agents/architecture.md` — 系统架构与模块职责（改哪里）
 6. `.agents/verification.md` — 验证命令、顺序与完成定义（何时算做完）
 7. `.agents/design.md` — 视觉设计
+8. `.agents/collaboration.md` — 多模型协作（多 agent 场景必读）
 
 细则展开见 `docs/rules/`。技能包权威目录：`.agents/skills/`。
 
