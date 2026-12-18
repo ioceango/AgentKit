@@ -1,67 +1,80 @@
 <!-- agent-kit-core: {{KIT_VERSION}} -->
-# 11 多模型协作（Antigravity 等多 agent 场景）
+# 11 多模型协作（务实文档接力与五工具速查）
 
-目标：多个模型实例在同一仓库协作时，**高效**（不互相等待与重复劳动）、**高质量**（交叉审查、产物可追溯）、**省 token**（角色化最小上下文、交接靠文档）。执行口径见 `.agents/collaboration.md`。
+目标：多个模型 / 多会话协作时，**省 Token**（按角色读最小集、轻量档吃大头）、**高质量**（异模型只读审查、产物可追溯）、**零脆弱依赖**（不靠跨厂商重型配置生成器）。执行口径见 `.agents/collaboration.md`。
 
-## 为什么需要专门规约
+## 1. 为什么采用「文档接力为主、Subagent 速查为辅」
 
-多模型协作的三大浪费 / 风险：
+- 绝大多数工具（Claude Code / Codex / Antigravity / Trae）无法原生调用别家厂商模型，且各人账号里的 Provider/Model ID 高度碎片化；强行在仓库里写死跨 5 厂商模型映射文件极易报错。
+- AgentKit 本身含三道人工确认门（⑤ spec、⑦ plan、⑭ 测试），**用编号目录文档当共享内存 + 分阶段切模型开干净会话**，零配置即可实现真·跨厂商协作（例如：高推理模型规划 → 轻量模型编码 → 异厂商模型审查），综合 Token 成本可降 45%–65%。
 
-| 浪费 / 风险 | 表现 | 规约对策 |
-|-------------|------|----------|
-| 上下文重复 | 每个模型都读全套 `.agents/` 与全部细则 | §角色化最小上下文 |
-| 交接丢信息 | 靠对话粘贴上下文，丢失、变形、重复计费 | 交接文档（handoff）协议 |
-| 并发冲突 | 两个模型改同一编号 / 同一文件，互相覆盖 | 编号独占 + 分支互斥 |
-| 双源漂移 | Antigravity Artifacts 与仓库文档各存一份 | 产物落地映射 |
-| 质量回声 | 同一模型自产自审，缺陷漏检 | 强制交叉审查 |
+## 2. Token 预算与浪费对策
 
-## 角色矩阵
+| 浪费 / 风险 | 规约对策 |
+|-------------|----------|
+| 每次重读全套规约 | 入口指针按 `.agents/collaboration.md` §2 仅读角色最小集 |
+| 靠粘贴对话交接 | 编号目录 `handoff-<2位序号>-<角色>.md`（≤ 80 行，只给 `路径:行号` 与退出码） |
+| 小事过度编排 | S 级微改动（≤ 2 文件、无架构变动）单模型轻量档直做 |
+| 轻量模型报错空转 | 同错连败 ≥ 2 次或遇架构缺口立即停手写 `handoff` 升级回 Planner |
+| 平台双源漂移 | Antigravity Artifacts 等只留指针，正文落盘编号目录 |
 
-| 角色 | 输入（必读） | 输出 | 禁止 |
-|------|--------------|------|------|
-| Planner | README / workflow / constraints / architecture / rules 05 | spec、plan、checklist | 直接写业务代码 |
-| Implementer | workflow / rules / architecture / 当前 spec+plan+checklist | 代码、checklist 勾选、handoff | 重读全套规约；改 spec 结论 |
-| Reviewer | rules 01/03/04、diff、checklist、test-report | 审查意见（落文档） | 顺手改代码（意见先落文档，由 Implementer 执行） |
-| Verifier | verification / rules 06、checklist | test-report、编号截图 | 跳过失败项宣称通过 |
+## 3. 交接文档（handoff）与并发规则
 
-模型档位建议（非硬绑定）：规划与方案取舍用强推理模型；实现用编码强项模型；审查与验证可用不同厂商模型，避免同源盲区。**换项目/换工具不改变角色语义**，只换承载工具。
+- 一份 `handoff` 只服务一次交接；「下一步入口」必须给 `路径:行号` 或函数名；「已完成」必须附真实命令与退出码。禁止粘贴完整文件、长日志或复述整段对话。
+- 并行两迭代 = 两条编号分支 + 两个目录（推荐 `git worktree` 物理隔离）；同一编号同一时刻仅允许 1 个持有者。后合入 `develop` 者负责解冲突并重跑全部验证。
 
-## Token 预算参考
+## 4. 进阶：五大工具单工具内 Subagent 速查样例（按本机账号按需自配）
 
-| 环节 | 上下文预算（占比） | 说明 |
-|------|--------------------|------|
-| 规划 | 大（规约 + 架构 + 既有编号文档） | 一次性投入，换来后续所有角色少读文件 |
-| 实现 | 中（spec/plan + 命中文件片段） | 用搜索定位符号再读窗口，不整仓 dump |
-| 审查 | 小（diff + checklist） | 只带被审产物与判定标准 |
-| 验证 | 小（verification + 报告模板） | 只带命令与判定项 |
+> 以下均为**可选本地增强参考**，不强绑安装器与门禁；模型名请替换为你本机已开通的真实 ID 或工具别名，提示词正文中只写「遵循 `.agents/collaboration.md` §2」，禁止复制规约正文。
 
-判断标准：任何角色读一份与本角色无关的规约/细则全文，即视为超标。
+- **OpenCode (V2)**（原生支持多 Provider 异厂商混搭；文件 `.opencode/agents/<role>.md`，禁用 V1 的 `permission`/`tools`/`maxSteps`）：
+  ```yaml
+  ---
+  description: 只读交叉审查（AgentKit Reviewer）
+  mode: subagent
+  model: anthropic/claude-sonnet-5-5#high   # 替换为本机实际 provider/model
+  steps: 12
+  permissions:
+    - { action: edit, resource: "*", effect: deny }
+    - { action: edit, resource: "docs/**/review-report/**", effect: allow }
+  ---
+  按 .agents/collaboration.md §2 与 .agents/skills/code-review/SKILL.md 只审不改。
+  ```
+- **Google Antigravity**（原生扫描 `.agents/agents/<role>.md` 与 `.agents/skills/`；用内置抽象档位 `pro`/`flash`/`inherit`；Artifacts 仅留指针）：
+  ```yaml
+  ---
+  name: kit-reviewer
+  description: 只读交叉代码审查
+  model: pro
+  subagent: true
+  mainAgent: false
+  commandExecutionPolicy: sandbox
+  ---
+  按 .agents/collaboration.md §2 只读审查，结论落盘对应编号目录 review-report/。
+  ```
+- **OpenAI Codex**（`.codex/agents/<role>.toml` 支持按角色设 `model_reasoning_effort` 与物理只读沙箱；可在 `.codex/config.toml` 配 `[agents] max_depth = 1`）：
+  ```toml
+  name = "kit_reviewer"
+  description = "只读审查当前 diff 与 checklist"
+  model_reasoning_effort = "high"
+  sandbox_mode = "read-only"
+  developer_instructions = "按 .agents/collaboration.md §2 只读审查并按阻塞/严重/建议汇报。"
+  ```
+- **Claude Code**（`.claude/agents/<role>.md` 支持 `opus`/`sonnet`/`haiku`/`inherit` 与 `disallowedTools`、`maxTurns`；单条 `description` 控在 30 字内避免启动告警）：
+  ```yaml
+  ---
+  name: kit-reviewer
+  description: 只读代码审查并输出阻塞/严重缺陷清单
+  model: opus
+  tools: Read, Glob, Grep, Bash
+  disallowedTools: Edit, Write
+  maxTurns: 12
+  ---
+  按 .agents/collaboration.md §2 与 code-review skill 只审不改，输出 path:line 依据。
+  ```
+- **Trae**（原生读 `AGENTS.md`、`.trae/rules/` 与 `.agents/skills/`）：不臆造 `.trae/agents/`；直接用 `.agents/collaboration.md` §3 的 4 句阶段短口令在 Trae 中分会话切模型，或在 UI Custom Agent 面板建 4 个角色并配好 `Tool Call Rounds`。
 
-## 交接文档写法
+## 5. 不合格信号
 
-- 一份 handoff 只服务**一个编号、一次交接**；文件名 `handoff-<2位序号>-<角色>.md`，序号在编号目录内递增。
-- 写「下一步入口」必须给 `路径:行号` 或函数名，不给形容词（「大概在那个文件里」不合格）。
-- 写「已完成」必须附验证命令与退出码；未验证的标「未验证」。
-- 反例（禁止）：复述整段对话；粘贴完整文件；把 spec 内容抄一遍；留空「待补充」。
-
-## 平台产物落地（防双源）
-
-Antigravity 的 Implementation Plan / Task List / Walkthrough / learnings 等产物，对应落地见 `.agents/collaboration.md` §5。要点：
-
-1. 平台内 artifact 只保留**指针**（指向编号目录文档），不维护平行副本。
-2. 经验教训（learnings）按性质分流：通用工程经验 → `docs/rules/0X` 变更提案；项目红线 → `constraints.md` 提案；临时提示 → 当前编号 handoff。**全部需用户确认后才写入 `.agents/`。**
-3. 平台截图 / 录屏作为证据的，转存到该迭代 `test-report/` 并在 `test-report.md` 引用编号。
-
-## 并发场景
-
-- 并行的两个迭代 = 两条编号分支 + 两个编号目录，互不读对方的 spec/plan 全文（索引表足够）。
-- 合并顺序由用户排定；后合入者负责 rebase 解决冲突并**重跑全部验证**，不得沿用先合入者的测试报告。
-- 同一模型实例开多个会话，按会话各领一个编号；同一编号不得开两个会话。
-
-## 不合格信号
-
-- 两个模型的对话互相粘贴对方的输出当上下文。
-- Reviewer 直接改代码而不是落审查意见。
-- Antigravity 里的 plan 与 `plan.md` 内容开始不一致。
-- handoff 出现「待补充」占位（门禁会拦）。
-- 同一编号出现两个持有者都提交了代码。
+- 把 `docs/rules/01–15` 或聊天记录全量粘贴给下一个模型。
+- Reviewer 顺手改业务代码；Antigravity Artifact 与 `plan.md` 内容分叉；`handoff` 含「待补充」占位。

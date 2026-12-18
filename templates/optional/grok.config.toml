@@ -1,5 +1,6 @@
 # Grok: scan .agents/skills (not the default .grok/skills path).
 # MCP command/args must stay aligned with root .mcp.json.
+# Playwright automatically uses each OS's default browser cache path unless PLAYWRIGHT_BROWSERS_PATH is set in host env.
 
 [skills]
 paths = [".agents/skills"]
@@ -16,6 +17,3 @@ args = [
 ]
 startup_timeout_sec = 90
 enabled = true
-
-[mcp_servers.playwright.env]
-PLAYWRIGHT_BROWSERS_PATH = "${HOME}/Library/Caches/ms-playwright"

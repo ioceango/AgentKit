@@ -4,11 +4,9 @@
 > Grok 会自动加载仓库根 `AGENTS.md` 与 `<repo>/.grok/rules/*.md`，因此本文件必须保留，但**只指路**。
 >
 > **规约正文全部位于 `.agents/`，本文件不抄写条款、不另立一套 Grok 规则。**
-> 同时请读取仓库根 `AGENTS.md`（同为指针）。发生任何冲突，一律以 `.agents/` 为准。
->
-> 产品名：**{{PROJECT_NAME}}**。
+> 发生任何冲突，一律以 `.agents/` 为准。产品名：**{{PROJECT_NAME}}**。
 
-## 必读清单（开工前按序读完，不可跳过）
+## 必读清单（按场景加载，禁止盲目全读浪费 Token）
 
 1. `.agents/README.md`
 2. `.agents/workflow.md`
@@ -17,9 +15,9 @@
 5. `.agents/architecture.md`
 6. `.agents/verification.md`
 7. `.agents/design.md`
-8. `.agents/collaboration.md`（多 agent 场景必读）
+8. `.agents/collaboration.md`（分阶段/多角色仅按其 §2 读本角色最小集）
 
-细则展开见 `docs/rules/`。技能包权威目录：`.agents/skills/`（由 `.grok/config.toml` 的 `[skills].paths` 扫描）。MCP：通用清单 `.mcp.json`，Grok 专有超时/环境变量写在 `.grok/config.toml`。
+细则展开见 `docs/rules/00–15`（按需单篇打开）。技能包权威目录：`.agents/skills/`（由 `.grok/config.toml` 的 `[skills].paths` 扫描）。MCP（按需）：Grok 见 `.grok/config.toml`，Claude/Cursor 等见 `.mcp.json`。
 
 ## 验证入口
 
