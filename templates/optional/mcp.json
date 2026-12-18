@@ -9,10 +9,7 @@
         "--ignore-https-errors",
         "--caps",
         "vision"
-      ],
-      "env": {
-        "PLAYWRIGHT_BROWSERS_PATH": "${HOME}/Library/Caches/ms-playwright"
-      }
+      ]
     }
   }
 }

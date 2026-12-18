@@ -1,0 +1,4 @@
+# Grok: scan .agents/skills (not the default .grok/skills path).
+
+[skills]
+paths = [".agents/skills"]
